@@ -152,9 +152,24 @@ def main():
     state = {'playerid': playerid, 'mode': mode, 'time': elapsed, 'playlist_cur_index': index}
     os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
     tmp = STATE_FILE + '.tmp'
+    # fsync the temp file AND its directory before/after the rename: the power
+    # button can cut power 1-2 s after this runs (#147), so a buffered write
+    # that never reached disk would lose the resume point. os.replace is atomic,
+    # but only the fsyncs make the bytes and the rename durable across a hard
+    # power cut (worse on internal SATA SSDs than on slower USB sticks).
     with open(tmp, 'w') as f:
         json.dump(state, f)
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, STATE_FILE)
+    try:
+        dfd = os.open(os.path.dirname(STATE_FILE), os.O_DIRECTORY)
+        try:
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
+    except OSError:
+        pass
 
     # Best-effort: tell LMS's OWN native resume-on-reconnect not to act, so it
     # can't race the explicit restore api_server.py does from the state file
