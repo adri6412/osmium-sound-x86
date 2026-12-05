@@ -374,11 +374,19 @@ cmd_install() {
     _dp_ok=0
     trap '[ "$_dp_ok" = 1 ] || write_status error 100 "Installazione non riuscita."; rm -f "$LOCK"' EXIT INT TERM
     _pack=$1
-    _name=$(manifest_name_of "$_pack") || _name=""
+    # make-driverpack.sh signs the sidecar over "<manifest-name>.osmpack", NOT the
+    # file's on-disk name — and the web-upload path deliberately renames the file to
+    # a fixed "pack.osmpack" (sources_server.py), so verifying over the basename
+    # would always fail. Reconstruct the signed name from the manifest, exactly as
+    # cmd_refresh does for a stored pack. The manifest is read from the still-
+    # unverified tar, but it only feeds the sidecar string: a lying name just makes
+    # the signature fail. sane_name enforces the same charset make-driverpack uses;
+    # if the name is missing/invalid, verify_pack falls back to the basename.
+    _name=$(sane_name "$(manifest_name_of "$_pack")" 2>/dev/null) || _name=""
     write_status verifying 15 "Verifica firma del pacchetto driver…"
-    verify_pack "$_pack"
-    # The name comes from the manifest INSIDE the (now verified) pack, not from
-    # the attacker-controlled filename.
+    verify_pack "$_pack" "${_name:+$_name.osmpack}"
+    # The install name must come from the manifest INSIDE the (now verified) pack,
+    # never from the attacker-controlled filename.
     _name=$(manifest_name_of "$_pack")
     _name=$(sane_name "$_name") || die "pack manifest has no valid name"
     # If the image already ships this firmware there is nothing to overlay. Trust
@@ -434,8 +442,19 @@ cmd_scan_usb() {
         _pk=$(lsblk -rno PKNAME "/dev/$_dev" 2>/dev/null | head -n1)
         [ -n "$_pk" ] && _tran=$(lsblk -rno TRAN "/dev/$_pk" 2>/dev/null | head -n1)
         [ "$_tran" = usb ] || continue
-        _mp="$_base/$_dev"; mkdir -p "$_mp"
-        mount -o ro,nosuid,nodev,noexec "/dev/$_dev" "$_mp" 2>/dev/null || { rmdir "$_mp" 2>/dev/null; continue; }
+        # A stick auto-mounted by the media layer is already mounted rw; a second
+        # ro mount of the same device is refused ("would change RO state") and the
+        # stick would be skipped. Reuse the existing mountpoint when there is one
+        # (we only read from it), and mount it ourselves otherwise.
+        _premounted=0
+        _mp=$(findmnt -rn -S "/dev/$_dev" -o TARGET 2>/dev/null | head -n1)
+        if [ -n "$_mp" ]; then
+            _premounted=1
+        else
+            _mp="$_base/$_dev"; mkdir -p "$_mp"
+            mount -o ro,nosuid,nodev,noexec "/dev/$_dev" "$_mp" 2>/dev/null \
+                || { rmdir "$_mp" 2>/dev/null; continue; }
+        fi
         for _pack in "$_mp"/*.osmpack "$_mp"/osmium-drivers/*.osmpack; do
             [ -f "$_pack" ] || continue
             _verdict=invalid; _staged=""
@@ -460,8 +479,11 @@ cmd_scan_usb() {
                 "$_staged" "$(printf '%s' "$_nm" | sed 's/[\\"]/ /g')" \
                 "$(printf '%s' "$_desc" | sed 's/[\\"]/ /g')" "$_verdict"
         done
-        umount "$_mp" 2>/dev/null || true
-        rmdir "$_mp" 2>/dev/null || true
+        # Only tear down a mount WE created; never unmount the media layer's.
+        if [ "$_premounted" = 0 ]; then
+            umount "$_mp" 2>/dev/null || true
+            rmdir "$_mp" 2>/dev/null || true
+        fi
     done
     printf ']}\n'
 }
