@@ -1481,7 +1481,7 @@ the companion — shows the switch, a preview per look and the store.
 - Publishing: `native-ui-qt/tools/vu-skin-build.py` builds, packs and indexes
   skins from `vu-store/<id>/` (rules in `vu-store/README.md`: bump `version`
   on any change, no ids that clash with built-in ones, no brand names), and
-  the manually dispatched `publish-vu-store.yml` signs the index with
+  the manually dispatched `publish-vu-store.yml` (now in the `osmium-sound-extras` repo, together with `vu-store/` and `anim-store/`) signs the index with
   `OTA_SIGNING_KEY` and uploads packages first, index last. Tests:
   `tests/test_vu_store.py`, `tests/test_vu_style.py`.
 
