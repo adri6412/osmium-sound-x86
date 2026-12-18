@@ -107,6 +107,13 @@ echo "I: [hifi] Bluetooth speakers: supervisor ON, everything else OFF by defaul
 # choice is on. With the choice off it costs one idle Python process and
 # leaves the adapter powered down.
 systemctl enable hifi-bt-out.service || true
+
+echo "I: [hifi] Roon Bridge: unit enabled, starts only once the owner turns it on"
+# Same reason as the Bluetooth supervisor above: the choice is a state file
+# (/etc/hifi-player/roon-enabled), not this enablement. The Bridge itself is
+# downloaded from Roon on activation (core/hifi_roon.py), so on a fresh image
+# both ConditionPathExists of the unit are false and nothing runs.
+systemctl enable roonbridge.service || true
 # Debian auto-enables these on install; ours replace them (a source-role
 # BlueALSA started on demand), and two daemons fighting over the same adapter
 # is the kind of failure nobody debugs from a listening room.

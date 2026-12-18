@@ -307,8 +307,10 @@ cp -f "$CORE/hifi_signal_path.py" "$BIN_DEST/"
 cp -f "$CORE/hifi_diskguard.py"  "$BIN_DEST/"
 cp -f "$CORE/hifi_system_tweaks.py" "$BIN_DEST/"
 cp -f "$CORE/hifi_recommend.py"  "$BIN_DEST/"
+cp -f "$CORE/hifi_roon.py"       "$BIN_DEST/"
 sed -i 's/\r$//' "$BIN_DEST/api_server.py" "$BIN_DEST/vu_meter_daemon.py" "$BIN_DEST/sources_server.py" "$BIN_DEST/webui_server.py" "$BIN_DEST/hifi_logging.py" "$BIN_DEST/hifi_backup.py" "$BIN_DEST/hifi_i18n.py" "$BIN_DEST/hifi_metadata.py" "$BIN_DEST/hifi_tags.py" "$BIN_DEST/hifi_squeezelite.py" "$BIN_DEST/hifi_cdrip.py" "$BIN_DEST/hifi_signal_path.py" "$BIN_DEST/hifi_diskguard.py" "$BIN_DEST/hifi_system_tweaks.py"
 sed -i 's/\r$//' "$BIN_DEST/hifi_recommend.py"
+sed -i 's/\r$//' "$BIN_DEST/hifi_roon.py"
 chmod +x "$BIN_DEST/api_server.py" "$BIN_DEST/vu_meter_daemon.py" "$BIN_DEST/sources_server.py" "$BIN_DEST/webui_server.py"
 
 # Recommended albums (hifi_recommend.py): the sentence-embedding model and its

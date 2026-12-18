@@ -355,3 +355,10 @@ systemd-oomd
 # LAN clients while the box itself keeps working.
 iw
 ethtool
+
+# Roon Bridge (optional, downloaded on demand by hifi_roon.py, never in the
+# image): its preflight wants libicu and libasound, and its self-update unpacks
+# a .tar.bz2 with tar. libicu76 already comes in with Qt; named here so a Qt
+# packaging change cannot silently take it away.
+bzip2
+libicu76
