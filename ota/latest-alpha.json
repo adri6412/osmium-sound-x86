@@ -1,51 +1,51 @@
 {
-  "tag_name": "v2.5.28-dev.1-alpha4",
-  "name": "v2.5.28-dev.1-alpha4",
-  "body": "## What's new in v2.5.28-dev.1-alpha4\n\n- chore(core): bump submodule to 76dd0b5 (seasonal Fireplace, real spectrum, read-only disks)\n- @-\n- ci(codeql): drop java-kotlin \u2014 no Kotlin here, it lives in companion\n",
+  "tag_name": "v2.5.28-dev.1-alpha5",
+  "name": "v2.5.28-dev.1-alpha5",
+  "body": "## What's new in v2.5.28-dev.1-alpha5\n\n- chore(core): bump submodule to 88de5dc (time-synced lyrics, full-screen karaoke)\n",
   "assets": [
     {
-      "name": "hifi-qtui-v2.5.28-dev.1-alpha4.tar.gz",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-qtui-v2.5.28-dev.1-alpha4.tar.gz",
-      "size": 24263459
+      "name": "hifi-qtui-v2.5.28-dev.1-alpha5.tar.gz",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-qtui-v2.5.28-dev.1-alpha5.tar.gz",
+      "size": 24265610
     },
     {
-      "name": "hifi-qtui-v2.5.28-dev.1-alpha4.tar.gz.sha256",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-qtui-v2.5.28-dev.1-alpha4.tar.gz.sha256",
+      "name": "hifi-qtui-v2.5.28-dev.1-alpha5.tar.gz.sha256",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-qtui-v2.5.28-dev.1-alpha5.tar.gz.sha256",
       "size": 104
     },
     {
-      "name": "hifi-system-v2.5.28-dev.1-alpha4.tar.gz",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-system-v2.5.28-dev.1-alpha4.tar.gz",
-      "size": 34243922
+      "name": "hifi-system-v2.5.28-dev.1-alpha5.tar.gz",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-system-v2.5.28-dev.1-alpha5.tar.gz",
+      "size": 34246199
     },
     {
-      "name": "hifi-system-v2.5.28-dev.1-alpha4.tar.gz.sha256",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-system-v2.5.28-dev.1-alpha4.tar.gz.sha256",
+      "name": "hifi-system-v2.5.28-dev.1-alpha5.tar.gz.sha256",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-system-v2.5.28-dev.1-alpha5.tar.gz.sha256",
       "size": 106
     },
     {
-      "name": "hifi-os-v2.5.28-dev.1-alpha4.tar.gz",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-os-v2.5.28-dev.1-alpha4.tar.gz",
-      "size": 135789
+      "name": "hifi-os-v2.5.28-dev.1-alpha5.tar.gz",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-os-v2.5.28-dev.1-alpha5.tar.gz",
+      "size": 135785
     },
     {
-      "name": "hifi-os-v2.5.28-dev.1-alpha4.tar.gz.sha256",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-os-v2.5.28-dev.1-alpha4.tar.gz.sha256",
+      "name": "hifi-os-v2.5.28-dev.1-alpha5.tar.gz.sha256",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-os-v2.5.28-dev.1-alpha5.tar.gz.sha256",
       "size": 102
     },
     {
-      "name": "hifi-os-v2.5.28-dev.1-alpha4.tar.gz.sha256.sig",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-os-v2.5.28-dev.1-alpha4.tar.gz.sha256.sig",
+      "name": "hifi-os-v2.5.28-dev.1-alpha5.tar.gz.sha256.sig",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-os-v2.5.28-dev.1-alpha5.tar.gz.sha256.sig",
       "size": 64
     },
     {
-      "name": "hifi-image-v2.5.28-dev.1-alpha4.raucb",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-image-v2.5.28-dev.1-alpha4.raucb",
-      "size": 1116822179
+      "name": "hifi-image-v2.5.28-dev.1-alpha5.raucb",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-image-v2.5.28-dev.1-alpha5.raucb",
+      "size": 1116908195
     },
     {
-      "name": "hifi-image-v2.5.28-dev.1-alpha4.raucb.sha256",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha4/hifi-image-v2.5.28-dev.1-alpha4.raucb.sha256",
+      "name": "hifi-image-v2.5.28-dev.1-alpha5.raucb.sha256",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.1-alpha5/hifi-image-v2.5.28-dev.1-alpha5.raucb.sha256",
       "size": 104
     }
   ]
