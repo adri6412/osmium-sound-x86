@@ -1,51 +1,51 @@
 {
-  "tag_name": "v2.5.28-dev.3",
-  "name": "v2.5.28-dev.3",
-  "body": "## What's new in v2.5.28-dev.3\n\n- chore(core): bump submodule to 72ad910 (companion recommendations proxy)\n",
+  "tag_name": "v2.5.28-dev.4",
+  "name": "v2.5.28-dev.4",
+  "body": "## What's new in v2.5.28-dev.4\n\n- core: ListenBrainz open similar-artist source (alpha14)\n- core: radio keeps related graph through MusicBrainz throttling (alpha13)\n- distro: pin versioned linux-kbuild in the kernel snapshot allow-list\n- tests: sync vendored test_recommend.py with core (fix alpha12 build)\n- core: free similar-artists fallback via Deezer (radio cross-artist)\n- OsmiumConvert: DSD->PCM fallback for UPnP/Cast players (#169)\n- core: Start Radio on recommended album pages + Now Playing icon on the left\n- core: endless seed-anchored radio (continuous radio option)\n- Kiosk no-player overlay debounce + favourites grid/Cover Flow/CD changer + \"Start a radio from here\": bump core to 1450edc\n- /np: fix schermo nero \u2014 bump core a 7236f70 (patch moon + guardia qml patchato)\n- /np hardening: bump core a 7eb2169 + 0065 confronta l'intero pack\n- Czech (cs) translation: bump core to 4131bf4\n- Web GUI power buttons, DAC hardware volume, Radio Paradise setup: bump core to 6599fb5\n- Roon library in the kiosk: lasting lists, Cover Flow, CD changer, album page; bump core to 819ac70\n- Roon in the kiosk's player picker: bump core to f50a031\n- Roon: ship the kiosk link and its library, bump core to deeedf2\n- Roon Bridge: tap for the VU meters and the spectrum\n- Roon Bridge: unit, image wiring and OS-update migration\n- chore(core): bump submodule to 88de5dc (time-synced lyrics, full-screen karaoke)\n- chore(core): bump submodule to 76dd0b5 (seasonal Fireplace, real spectrum, read-only disks)\n- @-\n- ci(codeql): drop java-kotlin \u2014 no Kotlin here, it lives in companion\n- ci(codeql): drop java-kotlin \u2014 no Kotlin here, it lives in companion\n",
   "assets": [
     {
-      "name": "hifi-qtui-v2.5.28-dev.3.tar.gz",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-qtui-v2.5.28-dev.3.tar.gz",
-      "size": 22968236
+      "name": "hifi-qtui-v2.5.28-dev.4.tar.gz",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-qtui-v2.5.28-dev.4.tar.gz",
+      "size": 24325945
     },
     {
-      "name": "hifi-qtui-v2.5.28-dev.3.tar.gz.sha256",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-qtui-v2.5.28-dev.3.tar.gz.sha256",
+      "name": "hifi-qtui-v2.5.28-dev.4.tar.gz.sha256",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-qtui-v2.5.28-dev.4.tar.gz.sha256",
       "size": 97
     },
     {
-      "name": "hifi-system-v2.5.28-dev.3.tar.gz",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-system-v2.5.28-dev.3.tar.gz",
-      "size": 32917628
+      "name": "hifi-system-v2.5.28-dev.4.tar.gz",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-system-v2.5.28-dev.4.tar.gz",
+      "size": 34327485
     },
     {
-      "name": "hifi-system-v2.5.28-dev.3.tar.gz.sha256",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-system-v2.5.28-dev.3.tar.gz.sha256",
+      "name": "hifi-system-v2.5.28-dev.4.tar.gz.sha256",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-system-v2.5.28-dev.4.tar.gz.sha256",
       "size": 99
     },
     {
-      "name": "hifi-os-v2.5.28-dev.3.tar.gz",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-os-v2.5.28-dev.3.tar.gz",
-      "size": 135413
+      "name": "hifi-os-v2.5.28-dev.4.tar.gz",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-os-v2.5.28-dev.4.tar.gz",
+      "size": 135832
     },
     {
-      "name": "hifi-os-v2.5.28-dev.3.tar.gz.sha256",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-os-v2.5.28-dev.3.tar.gz.sha256",
+      "name": "hifi-os-v2.5.28-dev.4.tar.gz.sha256",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-os-v2.5.28-dev.4.tar.gz.sha256",
       "size": 95
     },
     {
-      "name": "hifi-os-v2.5.28-dev.3.tar.gz.sha256.sig",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-os-v2.5.28-dev.3.tar.gz.sha256.sig",
+      "name": "hifi-os-v2.5.28-dev.4.tar.gz.sha256.sig",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-os-v2.5.28-dev.4.tar.gz.sha256.sig",
       "size": 64
     },
     {
-      "name": "hifi-image-v2.5.28-dev.3.raucb",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-image-v2.5.28-dev.3.raucb",
-      "size": 1114159765
+      "name": "hifi-image-v2.5.28-dev.4.raucb",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-image-v2.5.28-dev.4.raucb",
+      "size": 1117645461
     },
     {
-      "name": "hifi-image-v2.5.28-dev.3.raucb.sha256",
-      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.3/hifi-image-v2.5.28-dev.3.raucb.sha256",
+      "name": "hifi-image-v2.5.28-dev.4.raucb.sha256",
+      "browser_download_url": "https://file.osmiumsound.it/ota/v2.5.28-dev.4/hifi-image-v2.5.28-dev.4.raucb.sha256",
       "size": 97
     }
   ]
