@@ -29,6 +29,8 @@ const { spawn } = require('child_process');
 
 const sudo = require('@vscode/sudo-prompt');
 
+const { buildSetup } = require('../helper/rpi-setup');
+
 const POLL_MS = 250;
 
 /**
@@ -209,12 +211,31 @@ function runDirect(args) {
  * @param {boolean}  [opts.verify]    read back and compare after writing
  * @param {string}   [opts.mode]      'write' (default) or 'restore'
  * @param {string}   [opts.label]     volume label, restore mode only
+ * @param {object}   [opts.setup]     Raspberry first-boot choices, as typed
  * @param {function} opts.onEvent     receives each helper event
  * @returns {Promise<{bytesWritten:number}>}
  */
-async function writeElevated({
+async function writeElevated({ setup, ...opts }) {
+  if (!setup) return runHelper(opts);
+
+  // Handed over in a file only this user can read: a command line is visible
+  // to every process. It holds the derived Wi-Fi key, never the password, and
+  // goes away however the write ends.
+  const setupFile = path.join(
+    os.tmpdir(),
+    `osmium-flasher-${crypto.randomBytes(8).toString('hex')}.setup.json`,
+  );
+  try {
+    await fsp.writeFile(setupFile, JSON.stringify(buildSetup(setup)), { mode: 0o600, flag: 'wx' });
+    return await runHelper({ ...opts, setupFile });
+  } finally {
+    await fsp.rm(setupFile, { force: true });
+  }
+}
+
+async function runHelper({
   devicePath, imagePath, expectSize, verify = true,
-  mode = 'write', label = 'OSMIUM', onEvent,
+  mode = 'write', label = 'OSMIUM', setupFile, onEvent,
 }) {
   const appRoot = path.join(__dirname, '..');
   const helper = path.join(appRoot, 'helper', 'writer.js');
@@ -244,6 +265,7 @@ async function writeElevated({
   } else {
     args.push('--image', imagePath, '--expect-size', String(expectSize || 0));
     if (!verify) args.push('--no-verify');
+    if (setupFile) args.push('--setup', setupFile);
   }
 
   const bare = [quote(process.execPath)]

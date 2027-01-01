@@ -22,8 +22,8 @@ const STRINGS = {
     'step.install': 'Install',
     'step.setup': 'Setup',
 
-    'welcome.title': 'Osmium Sound on a mini PC',
-    'welcome.lead': 'This app writes a USB stick for the mini PC: either to install Osmium Sound on its internal disk, or to run it straight from the stick. Nothing on this computer is touched.',
+    'welcome.title': 'Osmium Sound on your player',
+    'welcome.lead': 'This app prepares the USB stick for a mini PC, or the memory card for a Raspberry Pi. Nothing on this computer is touched.',
     'welcome.needTitle': 'What you need',
     'welcome.need1': 'An x86 mini PC to turn into the player.',
     'welcome.need2': 'A USB stick of at least 8 GB. Everything already on it will be erased. To run Osmium Sound from the stick, a fast USB 3 one is best.',
@@ -59,7 +59,7 @@ const STRINGS = {
     'work.downloading': 'Downloading the image',
     'work.checking': 'Checking the image',
     'work.unpacking': 'Unpacking the image',
-    'work.leadUnpack': 'The USB image travels compressed: it is unpacked here, on this computer, before it is written. This takes a few minutes.',
+    'work.leadUnpack': 'The image travels compressed: it is unpacked here, on this computer, before it is written. This takes a few minutes.',
     'work.flashing': 'Writing to the USB stick',
     'work.verifying': 'Verifying what was written',
     'work.starting': 'Waiting for permission…',
@@ -149,8 +149,58 @@ const STRINGS = {
     'err.EUNEXPECTED': 'Something went wrong that was not anticipated.',
     'err.ENOTYET': 'This version is not available yet.',
     'err.EIMAGE': 'The image could not be unpacked: it may be damaged. Try again.',
-    'err.ENOSPACE': 'This computer does not have enough free space: unpacking the USB image needs about 5 GB.',
+    'err.ENOSPACE': 'This computer does not have enough free space: unpacking the image needs about 5 GB.',
     'error.report': 'Report file:',
+
+    // Raspberry Pi. A key ending in .rpi replaces the plain one for that image.
+    'step.stick.rpi': 'Card',
+    'welcome.rpi': 'Raspberry Pi 4 or 5',
+    'welcome.rpiDesc': 'Osmium Sound runs on the Raspberry Pi from its memory card. You can choose the display and the Wi-Fi here, before the first start.',
+    'welcome.need1.rpi': 'A Raspberry Pi 4 or 5.',
+    'welcome.need2.rpi': 'A memory card of at least 8 GB, and a way to plug it into this computer. Everything already on it will be erased.',
+    'prep.title': 'Prepare the Raspberry Pi',
+    'prep.lead': 'These choices are written on the card, so they already work the first time it starts. You can change them later in the Settings.',
+    'prep.displayTitle': 'Display',
+    'prep.display': 'Connected display',
+    'prep.displayAuto': 'HDMI, official Raspberry Pi display, or none',
+    'prep.displayHint': 'With a display on the DSI ribbon cable, pick its exact model: otherwise the screen stays black.',
+    'prep.wifiTitle': 'Wi-Fi',
+    'prep.ssid': 'Network name',
+    'prep.password': 'Password',
+    'prep.show': 'Show the password',
+    'prep.wifiHint': 'Optional: leave it empty if you use a network cable. Upper and lower case matter. For an open network leave the password empty. Networks that accept only WPA3 cannot be set here.',
+    'prep.summary': 'On the first start',
+    'prep.noWifi': 'Not set',
+    'prep.openWifi': 'open network',
+    'select.title.rpi': 'Choose the memory card',
+    'select.empty.rpi': 'Insert the memory card — it will appear here automatically.',
+    'confirm.oversize.rpi': 'This drive is larger than 256 GB — unusual for a memory card. I have checked it is not an external hard drive.',
+    'work.flashing.rpi': 'Writing to the memory card',
+    'work.leadFlash.rpi': 'Do not remove the card.',
+    'boot.ready.rpi': 'The memory card is ready.',
+    'boot.title.rpi': 'Start the Raspberry Pi',
+    'boot.s1.rpi': 'With the Raspberry Pi switched off, put the card in it.',
+    'boot.rpi2': 'Connect the display and the audio device. Plug in the network cable if you did not set up the Wi-Fi.',
+    'boot.rpi3': 'Connect the power: Osmium Sound starts by itself.',
+    'boot.troubleTitle.rpi': 'The screen stays black',
+    'boot.trouble.rpi': 'Wait a couple of minutes: the first start takes longer. If it is still black, check the ribbon cable and the display model, then write the card again with the right one.',
+    'setupRpi.s1': 'On the first start the card makes room for your data by itself. It takes a moment: do not switch the Raspberry Pi off.',
+    'setupRpi.s2': "Then the guided setup appears: language, network, the player's name and the rest. Follow it on the touchscreen, or from a phone or computer on the same network at the address shown on the screen.",
+    'setupRpi.wrongTitle': 'Wrong Wi-Fi password?',
+    'setupRpi.wrong': 'Correct it in the network step of the guided setup. If the display does not work either, write the card again.',
+    'finishRpi.title': 'Osmium Sound is ready on the Raspberry Pi',
+    'finishRpi.lead': 'Leave the card in: it holds the system and your settings.',
+    'finishRpi.next': 'The interface, the operating system and the music server are updated over the air from the Settings screen. The display you chose here is kept.',
+    'finish.another.rpi': 'Write another memory card',
+    'err.EGONE.rpi': 'The memory card was disconnected.',
+    'err.EREADONLY.rpi': 'The memory card is write-protected.',
+    'err.ETOOSMALL.rpi': 'The memory card is too small for this image.',
+    'err.EWRITE.rpi': 'Writing failed. Try a different card or a different reader.',
+    'err.ESSID': 'The network name must be 1 to 32 characters long, without accented letters or symbols such as emoji.',
+    'err.EWIFIPASS': 'The Wi-Fi password must be 8 to 63 characters long, without accented letters.',
+    'err.ESETUP': 'The display and Wi-Fi choices could not be prepared.',
+    'err.ENOSETUP': 'This image is too old to take the display and the Wi-Fi from here. Use a newer one.',
+    'err.ENOPANEL': 'This image does not support the chosen display. Pick another model or a newer image.',
   },
 
   it: {
@@ -159,8 +209,8 @@ const STRINGS = {
     'step.install': 'Installazione',
     'step.setup': 'Configurazione',
 
-    'welcome.title': 'Osmium Sound su un mini PC',
-    'welcome.lead': 'Questa app prepara una chiavetta USB per il mini PC: per installare Osmium Sound sul suo disco interno, oppure per usarlo direttamente dalla chiavetta. Su questo computer non viene toccato nulla.',
+    'welcome.title': 'Osmium Sound sul tuo lettore',
+    'welcome.lead': 'Questa app prepara la chiavetta USB per un mini PC, oppure la scheda di memoria per un Raspberry Pi. Su questo computer non viene toccato nulla.',
     'welcome.needTitle': 'Cosa serve',
     'welcome.need1': 'Un mini PC x86 da trasformare nel lettore.',
     'welcome.need2': 'Una chiavetta USB da almeno 8 GB. Tutto quello che contiene verrà cancellato. Per usare Osmium Sound dalla chiavetta è meglio una veloce, USB 3.',
@@ -196,7 +246,7 @@ const STRINGS = {
     'work.downloading': "Download dell'immagine",
     'work.checking': "Controllo dell'immagine",
     'work.unpacking': "Decompressione dell'immagine",
-    'work.leadUnpack': "L'immagine per chiavetta viaggia compressa: viene decompressa qui, su questo computer, prima di essere scritta. Ci vuole qualche minuto.",
+    'work.leadUnpack': "L'immagine viaggia compressa: viene decompressa qui, su questo computer, prima di essere scritta. Ci vuole qualche minuto.",
     'work.flashing': 'Scrittura sulla chiavetta',
     'work.verifying': 'Verifica di quanto scritto',
     'work.starting': "In attesa dell'autorizzazione…",
@@ -286,15 +336,73 @@ const STRINGS = {
     'err.EUNEXPECTED': 'Si è verificato un problema non previsto.',
     'err.ENOTYET': 'Questa versione non è ancora disponibile.',
     'err.EIMAGE': "Non è stato possibile decomprimere l'immagine: potrebbe essere danneggiata. Riprova.",
-    'err.ENOSPACE': "Su questo computer non c'è abbastanza spazio libero: per decomprimere l'immagine per chiavetta servono circa 5 GB.",
+    'err.ENOSPACE': "Su questo computer non c'è abbastanza spazio libero: per decomprimere l'immagine servono circa 5 GB.",
     'error.report': 'File di diagnosi:',
+
+    // Raspberry Pi. A key ending in .rpi replaces the plain one for that image.
+    'step.stick.rpi': 'Scheda',
+    'welcome.rpi': 'Raspberry Pi 4 o 5',
+    'welcome.rpiDesc': 'Osmium Sound funziona sul Raspberry Pi dalla sua scheda di memoria. Puoi scegliere qui il display e il Wi-Fi, prima del primo avvio.',
+    'welcome.need1.rpi': 'Un Raspberry Pi 4 o 5.',
+    'welcome.need2.rpi': 'Una scheda di memoria da almeno 8 GB e un modo per collegarla a questo computer. Tutto quello che contiene verrà cancellato.',
+    'prep.title': 'Prepara il Raspberry Pi',
+    'prep.lead': 'Queste scelte vengono scritte sulla scheda, quindi valgono già dal primo avvio. Potrai cambiarle più avanti nelle Impostazioni.',
+    'prep.displayTitle': 'Display',
+    'prep.display': 'Display collegato',
+    'prep.displayAuto': 'HDMI, display ufficiale Raspberry Pi o nessuno',
+    'prep.displayHint': 'Se il display è collegato con il cavo piatto DSI, scegli il modello esatto: altrimenti lo schermo resta nero.',
+    'prep.wifiTitle': 'Wi-Fi',
+    'prep.ssid': 'Nome della rete',
+    'prep.password': 'Password',
+    'prep.show': 'Mostra la password',
+    'prep.wifiHint': 'Facoltativo: lascia vuoto se usi il cavo di rete. Maiuscole e minuscole contano. Per una rete aperta lascia vuota la password. Le reti che accettano solo WPA3 non si possono impostare da qui.',
+    'prep.summary': 'Al primo avvio',
+    'prep.noWifi': 'Non impostato',
+    'prep.openWifi': 'rete aperta',
+    'select.title.rpi': 'Scegli la scheda di memoria',
+    'select.empty.rpi': 'Inserisci la scheda di memoria — comparirà qui automaticamente.',
+    'confirm.oversize.rpi': 'Questa unità supera i 256 GB — insolito per una scheda di memoria. Ho verificato che non è un disco esterno.',
+    'work.flashing.rpi': 'Scrittura sulla scheda di memoria',
+    'work.leadFlash.rpi': 'Non togliere la scheda.',
+    'boot.ready.rpi': 'La scheda di memoria è pronta.',
+    'boot.title.rpi': 'Avvia il Raspberry Pi',
+    'boot.s1.rpi': 'A Raspberry Pi spento, inserisci la scheda.',
+    'boot.rpi2': 'Collega il display e il dispositivo audio. Collega il cavo di rete se non hai impostato il Wi-Fi.',
+    'boot.rpi3': "Collega l'alimentazione: Osmium Sound parte da solo.",
+    'boot.troubleTitle.rpi': 'Lo schermo resta nero',
+    'boot.trouble.rpi': 'Aspetta un paio di minuti: il primo avvio è più lungo. Se resta nero, controlla il cavo piatto e il modello del display, poi riscrivi la scheda con quello giusto.',
+    'setupRpi.s1': 'Al primo avvio la scheda prepara da sola lo spazio per i tuoi dati. Ci vuole un momento: non spegnere il Raspberry Pi.',
+    'setupRpi.s2': "Poi compare la configurazione guidata: lingua, rete, nome del lettore e il resto. Puoi seguirla sul touchscreen, oppure da un telefono o computer sulla stessa rete, all'indirizzo mostrato sullo schermo.",
+    'setupRpi.wrongTitle': 'Password del Wi-Fi sbagliata?',
+    'setupRpi.wrong': 'Correggila nel passo della rete della configurazione guidata. Se non va nemmeno il display, riscrivi la scheda.',
+    'finishRpi.title': 'Osmium Sound è pronto sul Raspberry Pi',
+    'finishRpi.lead': 'Lascia la scheda inserita: contiene il sistema e le tue impostazioni.',
+    'finishRpi.next': 'Interfaccia, sistema operativo e server musicale si aggiornano via OTA dalla schermata Impostazioni. Il display scelto qui viene mantenuto.',
+    'finish.another.rpi': "Scrivi un'altra scheda di memoria",
+    'err.EGONE.rpi': 'La scheda di memoria è stata scollegata.',
+    'err.EREADONLY.rpi': 'La scheda di memoria è protetta da scrittura.',
+    'err.ETOOSMALL.rpi': "La scheda di memoria è troppo piccola per quest'immagine.",
+    'err.EWRITE.rpi': "Scrittura fallita. Prova con un'altra scheda o un altro lettore.",
+    'err.ESSID': 'Il nome della rete deve avere da 1 a 32 caratteri, senza lettere accentate o simboli come le emoji.',
+    'err.EWIFIPASS': 'La password del Wi-Fi deve avere da 8 a 63 caratteri, senza lettere accentate.',
+    'err.ESETUP': 'Non è stato possibile preparare le scelte di display e Wi-Fi.',
+    'err.ENOSETUP': "Quest'immagine è troppo vecchia per ricevere da qui il display e il Wi-Fi. Usane una più recente.",
+    'err.ENOPANEL': "Quest'immagine non supporta il display scelto. Scegli un altro modello o un'immagine più recente.",
   },
 };
 
 let lang = 'en';
-const t = (key) => (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
+const lookup = (key) => STRINGS[lang][key] || STRINGS.en[key];
+// The same steps speak of a memory card, not a USB stick, for the Raspberry.
+const forCard = () => state.kind === 'rpi' && state.mode !== 'restore';
+const t = (key) => (forCard() && lookup(`${key}.rpi`)) || lookup(key) || key;
 
-function applyLanguage() {
+let textsFor = null;     // what the static texts were last filled in for
+
+function renderTexts() {
+  const wanted = `${lang}:${forCard()}`;
+  if (textsFor === wanted) return;
+  textsFor = wanted;
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     // Several strings carry <strong>/<code> for emphasis, so this is innerHTML.
@@ -303,7 +411,6 @@ function applyLanguage() {
   });
   document.getElementById('langEn').classList.toggle('on', lang === 'en');
   document.getElementById('langIt').classList.toggle('on', lang === 'it');
-  render();
 }
 
 // ── helpers ────────────────────────────────────────────────────────────────
@@ -328,19 +435,23 @@ function duration(seconds) {
 // ── state ──────────────────────────────────────────────────────────────────
 // Which wizard phase each screen belongs to, for the stepper.
 const PHASE_OF = {
-  welcome: 'stick', select: 'stick', confirm: 'stick', work: 'stick',
+  welcome: 'stick', setup: 'stick', select: 'stick', confirm: 'stick', work: 'stick',
   boot: 'boot',
   install: 'install', finish: 'install',
   restored: 'stick',   // restoring is a stick job; the stepper is hidden for it
 };
+// Failures that are put right on the Raspberry form, not by another card.
+const SETUP_ERRORS = new Set(['ESSID', 'EWIFIPASS', 'ESETUP', 'ENOSETUP', 'ENOPANEL']);
 const PHASE_ORDER = ['stick', 'boot', 'install'];
 
 const state = {
   screen: 'welcome',
   mode: 'install',      // 'install' walks the whole wizard; 'restore' just reformats
   catalog: null,        // { prod: {ok, version, iso, usb}, dev: … } from the manifests
+  rpiCatalog: null,     // the same for the Raspberry image: { prod: {ok, version, rpi}, dev: … }
   channel: 'prod',      // 'prod' | 'dev'
-  kind: 'iso',          // 'iso' (install on the internal disk) | 'usb' (run from the stick)
+  kind: 'iso',          // 'iso' (install on the internal disk) | 'usb' (run from the stick) | 'rpi'
+  setup: null,          // Raspberry only: { display, wifi: { ssid, password } | null }
   release: null,        // the image the two choices point at, when there is one
   local: null,          // locally picked image, bypasses the manifest
   imagePromise: null,   // download+verify running in the background
@@ -364,9 +475,13 @@ function show(screen) {
   render();
 }
 
+/** The mini PC and the Raspberry images are published apart, each with its version. */
+const catalogFor = (kind) => (kind === 'rpi' ? state.rpiCatalog : state.catalog);
+
 /** The image the two choices point at, or null when that one is not out. */
 function chosenRelease() {
-  const ch = state.catalog && state.catalog[state.channel];
+  const catalog = catalogFor(state.kind);
+  const ch = catalog && catalog[state.channel];
   return ch && ch.ok ? ch[state.kind] || null : null;
 }
 
@@ -380,10 +495,10 @@ function bytesOnStick() {
 // ── rendering ──────────────────────────────────────────────────────────────
 function renderKind() {
   document.querySelectorAll('[data-only]').forEach((el) => {
-    el.hidden = el.dataset.only !== state.kind;
+    el.hidden = !el.dataset.only.split(' ').includes(state.kind);
   });
-  // Running from the stick has no install phase: the third step is the setup.
-  $('stepInstallLabel').textContent = t(state.kind === 'usb' ? 'step.setup' : 'step.install');
+  // Only the ISO has an install phase: for the others the third step is the setup.
+  $('stepInstallLabel').textContent = t(state.kind === 'iso' ? 'step.install' : 'step.setup');
 }
 
 function renderStepper() {
@@ -417,6 +532,11 @@ function renderFooter() {
     case 'welcome':
       next.textContent = t('btn.continue');
       next.disabled = !(state.release || state.local);
+      break;
+    case 'setup':
+      back.hidden = false;
+      back.textContent = t('btn.back');
+      next.textContent = t('btn.continue');
       break;
     case 'select':
       back.hidden = false;
@@ -461,7 +581,7 @@ function renderFooter() {
 }
 
 function renderChoices() {
-  const cat = state.catalog;
+  const cat = catalogFor(state.kind);
   const verOf = (channel) => {
     const ch = cat && cat[channel];
     if (!ch) return '';
@@ -487,7 +607,7 @@ function renderWelcome() {
   } else if (state.release) {
     $('releaseTag').textContent = state.release.name;
     $('releaseSize').textContent = bytes(state.release.size);
-  } else if (state.catalog) {
+  } else if (catalogFor(state.kind)) {
     $('releaseTag').textContent = t('welcome.notYet');
     $('releaseSize').textContent = '';
     $('releaseCard').classList.toggle('missing', true);
@@ -553,6 +673,21 @@ function renderConfirm() {
   $('confirmTarget').textContent =
     `${state.selected.description || state.selected.displayName} — ${bytes(state.selected.size)} (${state.selected.device})`;
   $('oversizeWrap').hidden = !state.selected.oversize;
+
+  const setup = restoring || state.kind !== 'rpi' ? null : state.setup;
+  $('confirmSetup').hidden = !setup;
+  if (setup) {
+    const option = [...$('setupDisplay').options].find((o) => o.value === setup.display);
+    $('confirmDisplay').textContent = option ? option.textContent : setup.display;
+    $('confirmWifi').textContent = !setup.wifi ? t('prep.noWifi')
+      : setup.wifi.password ? setup.wifi.ssid : `${setup.wifi.ssid} (${t('prep.openWifi')})`;
+  }
+}
+
+function renderSetupError(code) {
+  state.setupError = code || null;
+  $('setupError').hidden = !state.setupError;
+  $('setupError').textContent = state.setupError ? t('err.' + state.setupError) : '';
 }
 
 function renderWork() {
@@ -600,10 +735,12 @@ function renderError() {
 }
 
 function render() {
+  renderTexts();
   renderKind();
   renderStepper();
   renderWelcome();
   if (state.screen === 'select') renderDrives();
+  if (state.screen === 'setup') renderSetupError(state.setupError);
   if (state.screen === 'confirm') renderConfirm();
   if (state.screen === 'work') renderWork();
   if (state.screen === 'error') renderError();
@@ -620,17 +757,23 @@ function fail(err) {
 async function loadManifest() {
   const res = await window.flasher.fetchManifest();
   state.catalog = res.ok ? res.catalog : null;
+  state.rpiCatalog = res.ok ? res.rpiCatalog : null;
+  renderReleaseError();
+  if (!state.local) state.release = chosenRelease();
+  render();
+}
+
+function renderReleaseError() {
   // Production that cannot be read is the one real failure: the development
   // channel simply may not be out yet.
-  const prod = state.catalog && state.catalog.prod;
+  const catalog = catalogFor(state.kind);
+  const prod = !state.local && catalog && catalog.prod;
   if (prod && !prod.ok && prod.code !== 'ENOTYET') {
     $('releaseError').hidden = false;
     $('releaseError').textContent = t('err.' + prod.code) || prod.message;
   } else {
     $('releaseError').hidden = true;
   }
-  if (!state.local) state.release = chosenRelease();
-  render();
 }
 
 /** A different image was chosen: whatever was fetched for the old one goes. */
@@ -639,9 +782,10 @@ function choose(channel, kind) {
   if (kind) state.kind = kind;
   const next = chosenRelease();
   const changed = (next && next.name) !== (state.release && state.release.name);
-  if (state.local) {
-    state.local = null;
-  } else if (!changed) {
+  const hadLocal = Boolean(state.local);
+  state.local = null;
+  renderReleaseError();
+  if (!hadLocal && !changed) {
     render();
     return;
   }
@@ -650,6 +794,23 @@ function choose(channel, kind) {
   state.imageResult = null;
   state.release = next;
   render();
+}
+
+/** Reads the Raspberry form; the main process owns the rules it must meet. */
+async function acceptSetup() {
+  const display = $('setupDisplay').value;
+  const ssid = $('setupSsid').value;
+  const password = $('setupPassword').value;
+  const setup = { display, wifi: ssid || password ? { ssid, password } : null };
+  const res = await window.flasher.checkSetup(setup);
+  if (state.screen !== 'setup') return;      // went back in the meantime
+  renderSetupError(res.ok ? null : res.code);
+  if (!res.ok) {
+    $('setupError').scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  state.setup = setup;
+  show('select');
 }
 
 function startImagePrepare() {
@@ -715,6 +876,7 @@ async function runWrite() {
     imagePath: img.file,
     imageSize: img.size,
     verify: true,
+    setup: state.kind === 'rpi' ? state.setup : undefined,
   });
 
   state.writing = false;
@@ -727,10 +889,10 @@ window.addEventListener('DOMContentLoaded', async () => {
   const info = await window.flasher.info();
   $('appVersion').textContent = 'v' + info.version;
   lang = /^it/i.test(info.locale || '') ? 'it' : 'en';
-  applyLanguage();
+  render();
 
-  $('langEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
-  $('langIt').addEventListener('click', () => { lang = 'it'; applyLanguage(); });
+  $('langEn').addEventListener('click', () => { lang = 'en'; render(); });
+  $('langIt').addEventListener('click', () => { lang = 'it'; render(); });
 
   window.flasher.onImageProgress((p) => {
     if (state.writing) return;              // the write's own progress takes over
@@ -782,9 +944,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     state.imageResult = null;
     state.local = res;
     state.release = null;
-    // The file says which of the two it is, and so which screens follow.
-    state.kind = /\.img(\.xz)?$/i.test(res.file) ? 'usb' : 'iso';
-    $('releaseError').hidden = true;
+    // The file says which of the three it is, and so which screens follow.
+    state.kind = res.raspberry ? 'rpi' : /\.img(\.xz)?$/i.test(res.file) ? 'usb' : 'iso';
+    renderReleaseError();
     render();
   });
 
@@ -797,13 +959,27 @@ window.addEventListener('DOMContentLoaded', async () => {
     show('select');
   });
   $('oversizeAck').addEventListener('change', renderFooter);
+  $('setupShow').addEventListener('change', () => {
+    $('setupPassword').type = $('setupShow').checked ? 'text' : 'password';
+  });
+
+  const { panels } = await window.flasher.setupPanels();
+  panels.forEach((p) => {
+    const option = document.createElement('option');
+    option.value = p.id;
+    option.textContent = p.detail ? `${p.name} — ${p.detail}` : p.name;
+    $('setupDisplay').append(option);
+  });
 
   $('btnNext').addEventListener('click', () => {
     switch (state.screen) {
       case 'welcome':
         startImagePrepare();
         window.flasher.watchDrives();
-        show('select');
+        show(state.kind === 'rpi' ? 'setup' : 'select');
+        break;
+      case 'setup':
+        acceptSetup();
         break;
       case 'select':
         show('confirm');
@@ -822,8 +998,9 @@ window.addEventListener('DOMContentLoaded', async () => {
         window.close();
         break;
       case 'error':
+        show(SETUP_ERRORS.has(state.error && state.error.code) ? 'setup'
+          : state.selected ? 'select' : 'welcome');
         state.error = null;
-        show(state.selected ? 'select' : 'welcome');
         if (!state.local && !state.release) loadManifest();
         break;
       default:
@@ -832,7 +1009,11 @@ window.addEventListener('DOMContentLoaded', async () => {
   });
 
   $('btnBack').addEventListener('click', () => {
-    if (state.screen === 'select') { state.mode = 'install'; show('welcome'); }
+    if (state.screen === 'select') {
+      const toSetup = forCard();
+      state.mode = 'install';
+      show(toSetup ? 'setup' : 'welcome');
+    } else if (state.screen === 'setup') show('welcome');
     else if (state.screen === 'confirm') show('select');
     else if (state.screen === 'install') show('boot');
     else if (state.screen === 'error') window.close();

@@ -77,6 +77,10 @@ Windows.
    and the ready-to-boot **USB image** (`.img.xz`, with `raw_size` in the
    manifest), which runs it from the stick itself. The screens after the write
    follow the choice (`data-only="iso"` / `data-only="usb"` in the markup).
+   The **Raspberry Pi image** is published by its own repository, with its own
+   manifests (`ota-rpi/flasher-prod.json` and `flasher-dev.json` on the site)
+   and its own key, `assets/ota-pubkey-rpi.pem`. It is read apart, so neither
+   set can hide the other; see "Raspberry Pi" below.
 2. Verifies the Ed25519 signature over the `.sha256` sidecar with the OTA public
    key in `assets/ota-pubkey.pem`, then checks the image against the digest that
    sidecar carries. **An unsigned image is refused**, unlike OS OTA bundles where
@@ -193,6 +197,27 @@ fresh clone alike. One further test signs with the real
 `assets/ota-pubkey.pem` — that is what would catch the two drifting apart, which
 would make the flasher refuse every release. It skips wherever that key is
 absent, which is everywhere except a maintainer's machine.
+
+### Raspberry Pi: display and Wi-Fi
+
+A DSI panel that is not the official one stays dark until its overlay is in
+`config.txt`, so without HDMI or Ethernet there was no way to reach the setup
+that chooses it. For the Raspberry image the app asks for the display and the
+Wi-Fi before writing, and `helper/rpi-setup.js` puts them on the boot FAT:
+
+- the overlay goes in the `osmium-dsi` block of `config.txt`, exactly as
+  `hifi-rpi-dsioverlay.sh` renders it on the device;
+- `osmium-setup.json` carries the panel id and the Wi-Fi (the derived WPA2 key,
+  not the password). `hifi-rpi-setup-import.py` reads it on the first boot and
+  deletes it.
+
+The edits are made to the image as it streams, so the verify pass covers them
+and the cached image stays as it was signed. An image without
+`osmium-setup.supported` on that FAT is refused before the card is touched.
+`assets/display-panels.json` is a copy of `distro/rpi-boot/display-panels.json`
+in the Raspberry repository: change them together.
+
+A string whose key ends in `.rpi` replaces the plain one for this image.
 
 ### Testing a write without a USB stick
 

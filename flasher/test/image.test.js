@@ -102,6 +102,11 @@ before(async () => {
       return;
     }
     const size = fs.statSync(file).size;
+    if (name.endsWith('.html')) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      fs.createReadStream(file).pipe(res);
+      return;
+    }
     const range = req.headers.range;
     if (range) {
       const start = Number(/bytes=(\d+)-/.exec(range)[1]);
@@ -401,4 +406,33 @@ test('a damaged archive is reported as such, and leaves nothing half-unpacked', 
   const left = await fsp.readdir(cache);
   assert.ok(!left.includes('broken.img') && !left.includes('broken.img.part'));
   await fsp.rm(bad, { force: true });
+});
+
+// ── Raspberry Pi ──────────────────────────────────────────────────────────
+
+test('the Raspberry image has its own manifests, and a page is not one', async () => {
+  const both = bothImages('v9.9.9');
+  await fsp.writeFile(path.join(dir, 'rpi-prod.json'),
+    JSON.stringify({ ...both, assets: both.assets.filter((a) => a.name.includes('.img.xz')) }));
+  // What Cloudflare Pages serves, with a 200, for a file that is not there.
+  await fsp.writeFile(path.join(dir, 'fallback.html'), '<!doctype html><title>Osmium</title>');
+
+  const cat = await image.fetchRpiCatalog({ prod: `${base}/rpi-prod.json`, dev: `${base}/fallback.html` });
+  assert.equal(cat.prod.ok, true);
+  assert.equal(cat.prod.rpi.kind, 'rpi');
+  assert.equal(cat.prod.rpi.rawSize, 3241148416);
+  assert.equal(cat.prod.usb, undefined);
+  assert.deepEqual([cat.dev.ok, cat.dev.code], [false, 'ENOTYET']);
+  for (const url of Object.values(image.RPI_MANIFEST_URLS)) {
+    assert.match(url, /^https:\/\/osmium-sound\.pages\.dev\/ota-rpi\/flasher-(prod|dev)\.json$/);
+  }
+});
+
+test('the two shipped keys are different, and each image is checked with its own', () => {
+  const key = (name) => crypto.createPublicKey(fs.readFileSync(path.join(__dirname, '..', 'assets', name)))
+    .export({ type: 'spki', format: 'pem' });
+  assert.notEqual(key('ota-pubkey.pem'), key('ota-pubkey-rpi.pem'));
+  const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main.js'), 'utf8');
+  assert.match(main, /kind === 'rpi' \? 'ota-pubkey-rpi\.pem' : 'ota-pubkey\.pem'/);
+  assert.match(main, /publicKeyFor\(release\.kind\)/);
 });

@@ -14,6 +14,9 @@ contextBridge.exposeInMainWorld('flasher', {
   cancelImage: () => ipcRenderer.invoke('image:cancel'),
   pickImage: () => ipcRenderer.invoke('image:pick'),
 
+  setupPanels: () => ipcRenderer.invoke('setup:panels'),
+  checkSetup: (setup) => ipcRenderer.invoke('setup:check', setup),
+
   watchDrives: () => ipcRenderer.invoke('drives:watch'),
   write: (args) => ipcRenderer.invoke('write:start', args),
   restore: (args) => ipcRenderer.invoke('restore:start', args),

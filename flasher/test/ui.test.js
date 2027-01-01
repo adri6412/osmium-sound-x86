@@ -36,6 +36,12 @@ test('every string exists in both English and Italian', () => {
   assert.ok(en.size > 20, 'the dictionary looks suspiciously small');
 });
 
+test('every Raspberry wording replaces a string that exists', () => {
+  const en = dictionary('en');
+  const orphans = [...en].filter((k) => k.endsWith('.rpi') && k !== 'welcome.rpi' && !en.has(k.slice(0, -4)));
+  assert.deepEqual(orphans, [], `no plain string behind: ${orphans}`);
+});
+
 test('every data-i18n key in the markup is translated', () => {
   const en = dictionary('en');
   const used = [...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]);
