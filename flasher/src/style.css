@@ -175,7 +175,9 @@ label.check { display: flex; gap: 0.55rem; align-items: flex-start; margin-top: 
 /* ── progress ───────────────────────────────────────────────────────────── */
 .bar { height: 8px; background: var(--panel-hi); border-radius: 99px; overflow: hidden; margin: 0.9rem 0 0.5rem; }
 .bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; }
-.bar.indeterminate > i { width: 35%; opacity: 0.6; }
+.bar.indeterminate > i { width: 35%; opacity: 0.6; animation: bar-wait 1.6s ease-in-out infinite alternate; }
+/* Without movement a waiting bar reads as one stuck at 35%. */
+@keyframes bar-wait { from { transform: translateX(0); } to { transform: translateX(186%); } }
 .stats { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 
 .result-ico { font-size: 2.4rem; margin-bottom: 0.4rem; }

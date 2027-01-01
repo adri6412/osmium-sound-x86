@@ -111,6 +111,12 @@ function writeErrorCode(errors) {
   return 'EWRITE';
 }
 
+/** The same distinction for a drive that could not even be opened. */
+function openErrorCode(err) {
+  const code = writeErrorCode([err]);
+  return code === 'EWRITE' ? 'EOPEN' : code;
+}
+
 async function main() {
   if (!devicePath) die('EARGS', 'missing --device');
 
@@ -170,7 +176,7 @@ async function main() {
 
   emit({
     type: 'stage',
-    stage: mode === 'restore' ? 'formatting' : 'starting',
+    stage: mode === 'restore' ? 'formatting' : 'preparing',
     device: drive.device,
     size: drive.size,
     direct: !underElectron,
@@ -186,8 +192,10 @@ async function main() {
   // restore once ended up reporting a missing image path.
   if (mode !== 'write') die('EARGS', `unknown mode: ${mode}`);
 
+  const { openDrive, withDeadline } = loadDep2('prepare');
   let source = new sourceDestination.File({ path: imagePath });
   if (setupPath) {
+    emit({ type: 'stage', stage: 'preparing', step: 'configure' });
     const rpiSetup = loadDep2('rpi-setup');
     const { interact } = loadDep('balena-image-fs');
     try {
@@ -202,7 +210,10 @@ async function main() {
       });
       // Opened here so that an image which cannot take the choices is refused
       // before the card is touched; the pipeline finds it already open.
-      await source.open();
+      await withDeadline(() => source.open(), {
+        code: 'ESETUP',
+        describe: () => 'adding the choices to the image',
+      });
     } catch (err) {
       die(err.code || 'ESETUP', err.message);
     }
@@ -216,6 +227,16 @@ async function main() {
     // (O_EXCL / O_EXLOCK) is unaffected and still applies.
     direct: !underElectron,
   });
+
+  // Opened here rather than by the pipeline, which would do it in silence; it
+  // finds the drive already open and closes it at the end as usual.
+  emit({ type: 'stage', stage: 'preparing', step: 'open' });
+  try {
+    await openDrive(destination);
+  } catch (err) {
+    die(openErrorCode(err), 'could not open the drive for writing: ' + (err && err.message ? err.message : err));
+  }
+  emit({ type: 'stage', stage: 'flashing' });
 
   const failures = [];
   let result;
@@ -281,11 +302,11 @@ async function restore(sdk, drive) {
   });
 
   try {
-    await device.open();
+    await loadDep2('prepare').openDrive(device);
   } catch (err) {
     // On Windows this is also where `diskpart clean` runs, so a failure here is
     // as likely to be the partition wipe as the open itself.
-    die('EOPEN', 'could not open the drive for writing: ' + (err && err.message ? err.message : err));
+    die(openErrorCode(err), 'could not open the drive for writing: ' + (err && err.message ? err.message : err));
   }
 
   try {
