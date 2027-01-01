@@ -217,6 +217,9 @@ and the cached image stays as it was signed. An image without
 `assets/display-panels.json` is a copy of `distro/rpi-boot/display-panels.json`
 in the Raspberry repository: change them together.
 
+The overlays are written without `dsi0`, so the panel has to be on DSI1: the only
+port of a Pi 3 or 4, CAM/DISP 1 on a Pi 5. The app says so next to the list.
+
 A string whose key ends in `.rpi` replaces the plain one for this image.
 
 ### Testing a write without a USB stick
