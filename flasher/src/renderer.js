@@ -155,6 +155,9 @@ const STRINGS = {
     // Raspberry Pi. A key ending in .rpi replaces the plain one for that image.
     'step.stick.rpi': 'Card',
     'welcome.rpi': 'Raspberry Pi 4 or 5',
+    'welcome.rpiNoneTitle': 'No public version for Raspberry Pi at the moment',
+    'welcome.rpiNone': 'If you already have an Osmium Sound image for Raspberry Pi, choose it here: you can still set the display and the Wi-Fi before writing it. If the file ends in <strong>.img.xz</strong>, extract it first and choose the <strong>.img</strong>.',
+    'welcome.rpiPick': 'Choose an image…',
     'welcome.rpiDesc': 'Osmium Sound runs on the Raspberry Pi from its memory card. You can choose the display and the Wi-Fi here, before the first start.',
     'welcome.need1.rpi': 'A Raspberry Pi 4 or 5.',
     'welcome.need2.rpi': 'A memory card of at least 8 GB, and a way to plug it into this computer. Everything already on it will be erased.',
@@ -200,6 +203,7 @@ const STRINGS = {
     'err.ESSID': 'The network name must be 1 to 32 characters long, without accented letters or symbols such as emoji.',
     'err.EWIFIPASS': 'The Wi-Fi password must be 8 to 63 characters long, without accented letters.',
     'err.ESETUP': 'The display and Wi-Fi choices could not be prepared.',
+    'err.ENOTRPI': 'This file is not a Raspberry Pi image that can be set up from here: it may be for a mini PC, or too old.',
     'err.ENOSETUP': 'This image is too old to take the display and the Wi-Fi from here. Use a newer one.',
     'err.ENOPANEL': 'This image does not support the chosen display. Pick another model or a newer image.',
   },
@@ -343,6 +347,9 @@ const STRINGS = {
     // Raspberry Pi. A key ending in .rpi replaces the plain one for that image.
     'step.stick.rpi': 'Scheda',
     'welcome.rpi': 'Raspberry Pi 4 o 5',
+    'welcome.rpiNoneTitle': 'Al momento non ci sono versioni pubbliche per Raspberry Pi',
+    'welcome.rpiNone': "Se hai già un'immagine di Osmium Sound per Raspberry Pi, sceglila qui: puoi comunque impostare il display e il Wi-Fi prima di scriverla. Se il file finisce in <strong>.img.xz</strong>, estrailo prima e scegli il file <strong>.img</strong>.",
+    'welcome.rpiPick': "Scegli un'immagine…",
     'welcome.rpiDesc': 'Osmium Sound funziona sul Raspberry Pi dalla sua scheda di memoria. Puoi scegliere qui il display e il Wi-Fi, prima del primo avvio.',
     'welcome.need1.rpi': 'Un Raspberry Pi 4 o 5.',
     'welcome.need2.rpi': 'Una scheda di memoria da almeno 8 GB e un modo per collegarla a questo computer. Tutto quello che contiene verrà cancellato.',
@@ -388,6 +395,7 @@ const STRINGS = {
     'err.ESSID': 'Il nome della rete deve avere da 1 a 32 caratteri, senza lettere accentate o simboli come le emoji.',
     'err.EWIFIPASS': 'La password del Wi-Fi deve avere da 8 a 63 caratteri, senza lettere accentate.',
     'err.ESETUP': 'Non è stato possibile preparare le scelte di display e Wi-Fi.',
+    'err.ENOTRPI': "Questo file non è un'immagine per Raspberry Pi configurabile da qui: può essere per mini PC oppure troppo vecchia.",
     'err.ENOSETUP': "Quest'immagine è troppo vecchia per ricevere da qui il display e il Wi-Fi. Usane una più recente.",
     'err.ENOPANEL': "Quest'immagine non supporta il display scelto. Scegli un altro modello o un'immagine più recente.",
   },
@@ -600,8 +608,18 @@ function renderChoices() {
   });
 }
 
+/** Neither channel has a Raspberry image out: one from disk is the only way. */
+function rpiUnpublished() {
+  const cat = state.kind === 'rpi' && !state.local && state.rpiCatalog;
+  return Boolean(cat) && Object.values(cat).every((ch) => !ch.ok && ch.code === 'ENOTYET');
+}
+
 function renderWelcome() {
   renderChoices();
+  const unpublished = rpiUnpublished();
+  $('rpiNone').hidden = !unpublished;
+  $('releaseCard').hidden = unpublished;
+  $('useLocal').hidden = unpublished;
   $('releaseCard').classList.toggle('missing', false);
   if (state.local) {
     $('releaseTag').textContent = t('welcome.localPicked');
@@ -938,9 +956,15 @@ window.addEventListener('DOMContentLoaded', async () => {
     el.addEventListener('click', () => choose(null, el.dataset.kind));
   });
 
-  $('useLocal').addEventListener('click', async () => {
+  const pickLocal = async (rpiOnly) => {
     const res = await window.flasher.pickImage();
     if (!res.ok) return;
+    if (rpiOnly && !res.raspberry) {
+      $('releaseError').textContent = t('err.ENOTRPI');
+      $('releaseError').hidden = false;
+      $('releaseError').scrollIntoView({ block: 'nearest' });
+      return;
+    }
     if (state.imagePromise) window.flasher.cancelImage();
     state.imagePromise = null;
     state.imageResult = null;
@@ -950,7 +974,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     state.kind = res.raspberry ? 'rpi' : /\.img(\.xz)?$/i.test(res.file) ? 'usb' : 'iso';
     renderReleaseError();
     render();
-  });
+  };
+  $('useLocal').addEventListener('click', () => pickLocal(false));
+  $('rpiPick').addEventListener('click', () => pickLocal(true));
 
   $('anotherStick').addEventListener('click', restartForAnotherStick);
 

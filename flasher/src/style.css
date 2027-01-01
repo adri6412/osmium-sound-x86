@@ -97,6 +97,8 @@ p.lead { color: var(--muted); margin: 0 0 1.3rem; }
   margin-bottom: 0.9rem;
 }
 
+.card.release[hidden] { display: none; }
+#rpiNone .btn { margin-top: 0.9rem; }
 .release { display: flex; align-items: center; gap: 0.9rem; }
 .release .tag {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
