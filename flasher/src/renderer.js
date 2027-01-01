@@ -60,6 +60,8 @@ const STRINGS = {
     'work.checking': 'Checking the image',
     'work.unpacking': 'Unpacking the image',
     'work.leadUnpack': 'The image travels compressed: it is unpacked here, on this computer, before it is written. This takes a few minutes.',
+    'work.preparing': 'Preparing the USB stick',
+    'work.leadPrepare': 'Clearing the stick and getting hold of it. This can take up to a couple of minutes. Do not unplug it.',
     'work.flashing': 'Writing to the USB stick',
     'work.verifying': 'Verifying what was written',
     'work.starting': 'Waiting for permission…',
@@ -179,6 +181,8 @@ const STRINGS = {
     'select.title.rpi': 'Choose the memory card',
     'select.empty.rpi': 'Insert the memory card — it will appear here automatically.',
     'confirm.oversize.rpi': 'This drive is larger than 256 GB — unusual for a memory card. I have checked it is not an external hard drive.',
+    'work.preparing.rpi': 'Preparing the memory card',
+    'work.leadPrepare.rpi': 'Clearing the card and getting hold of it. This can take up to a couple of minutes. Do not remove it.',
     'work.flashing.rpi': 'Writing to the memory card',
     'work.leadFlash.rpi': 'Do not remove the card.',
     'boot.ready.rpi': 'The memory card is ready.',
@@ -252,6 +256,8 @@ const STRINGS = {
     'work.checking': "Controllo dell'immagine",
     'work.unpacking': "Decompressione dell'immagine",
     'work.leadUnpack': "L'immagine viaggia compressa: viene decompressa qui, su questo computer, prima di essere scritta. Ci vuole qualche minuto.",
+    'work.preparing': 'Preparazione della chiavetta',
+    'work.leadPrepare': 'La chiavetta viene svuotata e riservata alla scrittura. Può richiedere fino a un paio di minuti. Non scollegarla.',
     'work.flashing': 'Scrittura sulla chiavetta',
     'work.verifying': 'Verifica di quanto scritto',
     'work.starting': "In attesa dell'autorizzazione…",
@@ -371,6 +377,8 @@ const STRINGS = {
     'select.title.rpi': 'Scegli la scheda di memoria',
     'select.empty.rpi': 'Inserisci la scheda di memoria — comparirà qui automaticamente.',
     'confirm.oversize.rpi': 'Questa unità supera i 256 GB — insolito per una scheda di memoria. Ho verificato che non è un disco esterno.',
+    'work.preparing.rpi': 'Preparazione della scheda di memoria',
+    'work.leadPrepare.rpi': 'La scheda viene svuotata e riservata alla scrittura. Può richiedere fino a un paio di minuti. Non toglierla.',
     'work.flashing.rpi': 'Scrittura sulla scheda di memoria',
     'work.leadFlash.rpi': 'Non togliere la scheda.',
     'boot.ready.rpi': 'La scheda di memoria è pronta.',
@@ -718,6 +726,7 @@ function renderWork() {
       : phase === 'unpacking' ? t('work.leadUnpack')
       : phase === 'starting' ? t(state.elevated ? 'work.leadElevate' : 'work.leadDirect')
         : phase === 'formatting' ? t('work.leadFormat')
+        : phase === 'preparing' ? t('work.leadPrepare')
           : t('work.leadFlash');
 
   const bar = $('workBar');
@@ -944,7 +953,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         : event.stage === 'formatting' ? 'formatting' : 'flashing';
       state.progress = event;
     } else if (event.type === 'stage') {
-      state.phase = event.stage === 'formatting' ? 'formatting' : 'flashing';
+      state.phase = event.stage;
     }
     if (state.screen === 'work') renderWork();
   });

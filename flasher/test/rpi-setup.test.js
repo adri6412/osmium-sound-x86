@@ -123,6 +123,8 @@ test('the choices reach the card, and nothing else changes', async () => {
     const res = await runHelper(dir, { image, size, setup });
     assert.equal(res.last.type, 'done', JSON.stringify(res.last));
     assert.ok(res.events.some((e) => e.stage === 'verifying'), 'the verify pass did not run');
+    assert.deepEqual(res.events.filter((e) => e.type === 'stage').map((e) => [e.stage, e.step]),
+      [['preparing', undefined], ['preparing', 'configure'], ['preparing', 'open'], ['flashing', undefined]]);
     assert.ok(!res.raw.includes(setup.wifi.psk) && !res.raw.includes('Casa'), 'choices leaked');
 
     const boot = await readBoot(res.device, ['config.txt', 'osmium-setup.json', 'cmdline.txt']);

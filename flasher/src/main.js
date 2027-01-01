@@ -141,10 +141,28 @@ ipcMain.handle('setup:check', (_event, setup) => {
   }
 });
 
+function startWatcher() {
+  watcher = new DriveWatcher((list) => send('drives:changed', list));
+  watcher.start();
+}
+
+/**
+ * Runs the elevated helper with drive scanning paused. The helper needs the
+ * drive to itself, and on Windows listing the drives every second opens it.
+ */
+async function withDrivesToItself(work) {
+  const wasWatching = Boolean(watcher);
+  if (watcher) watcher.stop();
+  try {
+    return await work();
+  } finally {
+    if (wasWatching) startWatcher();
+  }
+}
+
 ipcMain.handle('drives:watch', () => {
   if (!watcher) {
-    watcher = new DriveWatcher((list) => send('drives:changed', list));
-    watcher.start();
+    startWatcher();
   } else {
     watcher.emit();
   }
@@ -153,14 +171,14 @@ ipcMain.handle('drives:watch', () => {
 
 ipcMain.handle('write:start', async (_event, { devicePath, imagePath, imageSize, verify, setup }) => {
   try {
-    const result = await writeElevated({
+    const result = await withDrivesToItself(() => writeElevated({
       devicePath,
       imagePath,
       expectSize: imageSize,
       verify: verify !== false,
       setup,
       onEvent: (event) => send('write:progress', event),
-    });
+    }));
     return { ok: true, ...result };
   } catch (err) {
     return failure(err);
@@ -169,12 +187,12 @@ ipcMain.handle('write:start', async (_event, { devicePath, imagePath, imageSize,
 
 ipcMain.handle('restore:start', async (_event, { devicePath, label }) => {
   try {
-    const result = await writeElevated({
+    const result = await withDrivesToItself(() => writeElevated({
       devicePath,
       mode: 'restore',
       label: label || 'OSMIUM',
       onEvent: (event) => send('write:progress', event),
-    });
+    }));
     return { ok: true, ...result };
   } catch (err) {
     return failure(err);

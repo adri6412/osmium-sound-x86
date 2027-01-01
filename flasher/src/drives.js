@@ -40,6 +40,7 @@ class DriveWatcher {
   constructor(onChange) {
     this.onChange = onChange;
     this.drives = new Map();
+    this.ready = false;
 
     this.adapter = new scanner.adapters.BlockDeviceAdapter({
       // Note: these are getter *functions*, not booleans.
@@ -63,12 +64,19 @@ class DriveWatcher {
       this.drives.delete(drive.device);
       this.emit();
     });
+    // Nothing is reported until a scan has completed: a partial list would make
+    // the interface drop a selected drive that simply had not been seen yet.
+    this.scanner.on('ready', () => {
+      this.ready = true;
+      this.emit();
+    });
     this.scanner.on('error', () => {
       /* a failed scan pass is transient; the next one recovers */
     });
   }
 
   emit() {
+    if (!this.ready) return;
     const list = [...this.drives.values()].map(describe);
     list.sort((a, b) => a.device.localeCompare(b.device));
     this.onChange(list);
@@ -76,7 +84,6 @@ class DriveWatcher {
 
   start() {
     this.scanner.start();
-    this.emit();
   }
 
   stop() {
