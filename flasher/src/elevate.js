@@ -258,6 +258,7 @@ async function runHelper({
     '--device', devicePath,
     '--progress', progressFile,
     '--mode', mode,
+    '--parent', String(process.pid),
   ];
   if (process.env.OSMIUM_FLASHER_ALLOW_VIRTUAL === '1') args.push('--allow-virtual');
   if (mode === 'restore') {

@@ -47,6 +47,7 @@ const label = arg('label', 'OSMIUM');
 // Raspberry Pi only: a private file with the first-boot choices. A path and
 // not the values, because a command line is readable by every other process.
 const setupPath = arg('setup');
+const parentPid = Number(arg('parent', '0'));
 
 // ── progress channel ───────────────────────────────────────────────────────
 // Opened once and appended to; the GUI only ever parses whole lines, so a
@@ -119,6 +120,9 @@ function openErrorCode(err) {
 
 async function main() {
   if (!devicePath) die('EARGS', 'missing --device');
+  if (parentPid) {
+    loadDep2('prepare').whenGone(parentPid, () => die('EPARENT', 'the window was closed'));
+  }
 
   let stat = null;
   if (mode === 'write') {
@@ -231,12 +235,13 @@ async function main() {
   // Opened here rather than by the pipeline, which would do it in silence; it
   // finds the drive already open and closes it at the end as usual.
   emit({ type: 'stage', stage: 'preparing', step: 'open' });
+  let opened;
   try {
-    await openDrive(destination);
+    opened = await openDrive(destination, { exclusiveFlag: directIo.O_EXLOCK });
   } catch (err) {
     die(openErrorCode(err), 'could not open the drive for writing: ' + (err && err.message ? err.message : err));
   }
-  emit({ type: 'stage', stage: 'flashing' });
+  emit({ type: 'stage', stage: 'flashing', shared: opened.shared });
 
   const failures = [];
   let result;
@@ -302,7 +307,9 @@ async function restore(sdk, drive) {
   });
 
   try {
-    await loadDep2('prepare').openDrive(device);
+    await loadDep2('prepare').openDrive(device, {
+      exclusiveFlag: loadDep('@ronomon/direct-io').O_EXLOCK,
+    });
   } catch (err) {
     // On Windows this is also where `diskpart clean` runs, so a failure here is
     // as likely to be the partition wipe as the open itself.
