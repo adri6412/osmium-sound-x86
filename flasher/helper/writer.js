@@ -16,7 +16,7 @@
  *
  * Usage:
  *   writer.js --approot <dir> --device <path> --progress <file>
- *             --image <file> [--expect-size <bytes>] [--no-verify]
+ *             --image <file> [--expect-size <bytes>] [--no-verify] [--setup <file>]
  *             --mode restore [--label NAME]
  *
  * Two modes. `write` (the default) puts an installer image on the stick.
@@ -44,6 +44,9 @@ const mode = arg('mode', 'write');
 // carry the environment across on every platform.
 const allowVirtual = process.argv.includes('--allow-virtual');
 const label = arg('label', 'OSMIUM');
+// Raspberry Pi only: a private file with the first-boot choices. A path and
+// not the values, because a command line is readable by every other process.
+const setupPath = arg('setup');
 
 // ── progress channel ───────────────────────────────────────────────────────
 // Opened once and appended to; the GUI only ever parses whole lines, so a
@@ -183,7 +186,27 @@ async function main() {
   // restore once ended up reporting a missing image path.
   if (mode !== 'write') die('EARGS', `unknown mode: ${mode}`);
 
-  const source = new sourceDestination.File({ path: imagePath });
+  let source = new sourceDestination.File({ path: imagePath });
+  if (setupPath) {
+    const rpiSetup = loadDep2('rpi-setup');
+    const { interact } = loadDep('balena-image-fs');
+    try {
+      const setup = JSON.parse(fs.readFileSync(setupPath, 'utf8'));
+      const panels = rpiSetup.loadPanels(appRoot
+        ? path.join(appRoot, 'assets', 'display-panels.json') : undefined);
+      source = new sourceDestination.ConfiguredSource({
+        source,
+        shouldTrimPartitions: false,
+        createStreamFromDisk: false,
+        configure: (disk) => rpiSetup.applySetup(disk, setup, { interact, panels }),
+      });
+      // Opened here so that an image which cannot take the choices is refused
+      // before the card is touched; the pipeline finds it already open.
+      await source.open();
+    } catch (err) {
+      die(err.code || 'ESETUP', err.message);
+    }
+  }
   const destination = new sourceDestination.BlockDevice({
     drive,
     unmountOnSuccess: true,

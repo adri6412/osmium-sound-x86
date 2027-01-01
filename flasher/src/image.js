@@ -7,7 +7,8 @@
  * (latest.json, stable) and development (latest-dev.json, the newest work).
  * Each may carry two images: the installer ISO, which puts Osmium Sound on the
  * PC's internal disk, and the ready-to-boot USB image (.img.xz), which runs
- * Osmium Sound from the stick itself.
+ * Osmium Sound from the stick itself. The Raspberry Pi image is built, signed
+ * and published by its own repository, so it has manifests of its own.
  *
  * The trust chain mirrors the one the appliance already uses for OS updates
  * (distro/config/includes.chroot/usr/local/sbin/hifi-os-update.sh): the small
@@ -28,8 +29,12 @@ const MANIFEST_URLS = {
   prod: MANIFEST_URL,
   dev: 'https://file.osmiumsound.it/latest-dev.json',
 };
+const RPI_MANIFEST_URLS = {
+  prod: 'https://osmium-sound.pages.dev/ota-rpi/flasher-prod.json',
+  dev: 'https://osmium-sound.pages.dev/ota-rpi/flasher-dev.json',
+};
 // What each kind of image is called in a manifest.
-const KIND_SUFFIX = { iso: '.iso', usb: '.img.xz' };
+const KIND_SUFFIX = { iso: '.iso', usb: '.img.xz', rpi: '.img.xz' };
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024 * 1024; // runaway guard, both images are ~1 GB
 const MAX_SIDECAR_BYTES = 4096;
 
@@ -91,8 +96,13 @@ function releaseOf(manifest, kind) {
   };
 }
 
-async function readManifest(url) {
+async function readManifest(url, { htmlIsMissing = false } = {}) {
   const res = await fetchOrThrow(url, { cache: 'no-store' });
+  // Cloudflare Pages answers a path that does not exist with the home page
+  // and a 200, so there a page in place of a manifest means "not published".
+  if (htmlIsMissing && /text\/html/i.test(res.headers.get('content-type') || '')) {
+    throw new ImageError('EHTTP', `${url}: not published`, 404);
+  }
   try {
     return await res.json();
   } catch (err) {
@@ -108,21 +118,22 @@ async function fetchManifest(url = MANIFEST_URL, kind = 'iso') {
 }
 
 /**
- * Both channels, each with whichever images it carries:
+ * Every channel, each with whichever of `kinds` its manifest carries:
  *   { prod: { ok, version, iso, usb }, dev: { ok, version, iso, usb } }
  * A channel that cannot be read is { ok: false, code }; one whose manifest is
  * not published at all (no development build out yet) answers ENOTYET rather
  * than an error.
  */
-async function fetchCatalog(urls = MANIFEST_URLS) {
+async function readChannels(urls, kinds, options) {
   const entries = await Promise.all(Object.entries(urls).map(async ([channel, url]) => {
     try {
-      const manifest = await readManifest(url);
-      const iso = releaseOf(manifest, 'iso');
-      const usb = releaseOf(manifest, 'usb');
-      if (!iso && !usb) throw new ImageError('EMANIFEST', 'manifest lists no image');
+      const manifest = await readManifest(url, options);
+      const images = Object.fromEntries(kinds.map((kind) => [kind, releaseOf(manifest, kind)]));
+      if (!Object.values(images).some(Boolean)) {
+        throw new ImageError('EMANIFEST', 'manifest lists no image');
+      }
       return [channel, {
-        ok: true, version: manifest.tag_name || manifest.name || 'unknown', iso, usb,
+        ok: true, version: manifest.tag_name || manifest.name || 'unknown', ...images,
       }];
     } catch (err) {
       const missing = err.code === 'EHTTP' && (err.status === 404 || err.status === 403);
@@ -133,6 +144,14 @@ async function fetchCatalog(urls = MANIFEST_URLS) {
   }));
   return Object.fromEntries(entries);
 }
+
+/** The mini PC images. */
+const fetchCatalog = (urls = MANIFEST_URLS) => readChannels(urls, ['iso', 'usb']);
+
+/** The Raspberry Pi image: read apart, so that neither set can hide the other. */
+const fetchRpiCatalog = (urls = RPI_MANIFEST_URLS) => (
+  readChannels(urls, ['rpi'], { htmlIsMissing: true })
+);
 
 /**
  * Verifies the detached Ed25519 signature over the raw bytes of the `.sha256`
@@ -354,8 +373,10 @@ module.exports = {
   ImageError,
   MANIFEST_URL,
   MANIFEST_URLS,
+  RPI_MANIFEST_URLS,
   fetchManifest,
   fetchCatalog,
+  fetchRpiCatalog,
   fetchVerifiedDigest,
   pruneCache,
   unpack,

@@ -14,8 +14,12 @@ const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
 const image = require('./image');
 const { DriveWatcher } = require('./drives');
 const { writeElevated } = require('./elevate');
+const { isRaspberryImage } = require('./rpi-support');
+const { buildSetup, loadPanels } = require('../helper/rpi-setup');
 
-const PUBLIC_KEY = path.join(__dirname, '..', 'assets', 'ota-pubkey.pem');
+// The Raspberry images are signed by their own repository, with its own key.
+const asset = (name) => path.join(__dirname, '..', 'assets', name);
+const publicKeyFor = (kind) => asset(kind === 'rpi' ? 'ota-pubkey-rpi.pem' : 'ota-pubkey.pem');
 
 let mainWindow = null;
 let watcher = null;
@@ -82,14 +86,15 @@ ipcMain.handle('app:info', () => ({
 
 ipcMain.handle('manifest:fetch', async () => {
   // Never throws: each channel reports its own state.
-  return { ok: true, catalog: await image.fetchCatalog() };
+  const [catalog, rpiCatalog] = await Promise.all([image.fetchCatalog(), image.fetchRpiCatalog()]);
+  return { ok: true, catalog, rpiCatalog };
 });
 
 ipcMain.handle('image:prepare', async (_event, release) => {
   downloadAbort = new AbortController();
   const cacheDir = path.join(app.getPath('userData'), 'images');
   try {
-    const result = await image.prepare(release, cacheDir, PUBLIC_KEY, {
+    const result = await image.prepare(release, cacheDir, publicKeyFor(release.kind), {
       signal: downloadAbort.signal,
       onProgress: (p) => send('image:progress', p),
     });
@@ -117,7 +122,23 @@ ipcMain.handle('image:pick', async () => {
   if (result.canceled || result.filePaths.length === 0) return { ok: false, code: 'ECANCELLED' };
   const file = result.filePaths[0];
   const { size } = require('fs').statSync(file);
-  return { ok: true, file, size, digest: null, unverified: true };
+  const raspberry = await isRaspberryImage(file);
+  return { ok: true, file, size, digest: null, unverified: true, raspberry };
+});
+
+ipcMain.handle('setup:panels', () => ({
+  ok: true,
+  // The auto-detected panel is what "no choice" already means.
+  panels: loadPanels().filter((p) => p.overlay).map(({ id, name, detail }) => ({ id, name, detail })),
+}));
+
+ipcMain.handle('setup:check', (_event, setup) => {
+  try {
+    buildSetup(setup);
+    return { ok: true };
+  } catch (err) {
+    return failure(err);
+  }
 });
 
 ipcMain.handle('drives:watch', () => {
@@ -130,13 +151,14 @@ ipcMain.handle('drives:watch', () => {
   return { ok: true };
 });
 
-ipcMain.handle('write:start', async (_event, { devicePath, imagePath, imageSize, verify }) => {
+ipcMain.handle('write:start', async (_event, { devicePath, imagePath, imageSize, verify, setup }) => {
   try {
     const result = await writeElevated({
       devicePath,
       imagePath,
       expectSize: imageSize,
       verify: verify !== false,
+      setup,
       onEvent: (event) => send('write:progress', event),
     });
     return { ok: true, ...result };

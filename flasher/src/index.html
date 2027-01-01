@@ -68,6 +68,10 @@
         <span class="choice-name" data-i18n="welcome.usb"></span>
         <span class="choice-desc" data-i18n="welcome.usbDesc"></span>
       </button>
+      <button class="choice wide" id="pickRpi" data-kind="rpi">
+        <span class="choice-name" data-i18n="welcome.rpi"></span>
+        <span class="choice-desc" data-i18n="welcome.rpiDesc"></span>
+      </button>
     </div>
 
     <div class="card release" id="releaseCard">
@@ -80,6 +84,41 @@
     <p class="aside">
       <button class="linkish" id="restoreStick" data-i18n="welcome.restore"></button>
     </p>
+  </section>
+
+  <!-- 1b ── Raspberry Pi: display and Wi-Fi for the first boot ───────── -->
+  <section class="screen" id="screenSetup">
+    <h1 data-i18n="prep.title"></h1>
+    <p class="lead" data-i18n="prep.lead"></p>
+
+    <div class="card">
+      <h3 data-i18n="prep.displayTitle"></h3>
+      <label class="field">
+        <span data-i18n="prep.display"></span>
+        <select id="setupDisplay">
+          <option value="" data-i18n="prep.displayAuto"></option>
+        </select>
+      </label>
+      <p class="hint" data-i18n="prep.displayHint"></p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="prep.wifiTitle"></h3>
+      <label class="field">
+        <span data-i18n="prep.ssid"></span>
+        <input type="text" id="setupSsid" maxlength="32" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span data-i18n="prep.password"></span>
+        <input type="password" id="setupPassword" maxlength="63" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="setupShow">
+        <span data-i18n="prep.show"></span>
+      </label>
+      <p class="hint" data-i18n="prep.wifiHint"></p>
+    </div>
+    <p class="form-error" id="setupError" role="alert" hidden></p>
   </section>
 
   <!-- 2 ── drive selection ─────────────────────────────────────────────── -->
@@ -105,6 +144,11 @@
         <span data-i18n="confirm.oversize"></span>
       </label>
     </div>
+    <div class="card" id="confirmSetup" hidden>
+      <h3 data-i18n="prep.summary"></h3>
+      <p class="pair"><span data-i18n="prep.displayTitle"></span><b id="confirmDisplay"></b></p>
+      <p class="pair"><span data-i18n="prep.wifiTitle"></span><b id="confirmWifi"></b></p>
+    </div>
   </section>
 
   <!-- 4 ── working ─────────────────────────────────────────────────────── -->
@@ -124,9 +168,11 @@
     <h1 data-i18n="boot.title"></h1>
     <ol class="steps">
       <li data-i18n="boot.s1"></li>
-      <li data-i18n="boot.s3"></li>
+      <li data-only="iso usb" data-i18n="boot.s3"></li>
       <li data-only="iso" data-i18n="boot.s4"></li>
       <li data-only="usb" data-i18n="boot.s4Usb"></li>
+      <li data-only="rpi" data-i18n="boot.rpi2"></li>
+      <li data-only="rpi" data-i18n="boot.rpi3"></li>
     </ol>
     <div class="card note" data-only="iso">
       <h3 data-i18n="boot.tryTitle"></h3>
@@ -144,6 +190,18 @@
 
   <!-- 6 ── install on the mini PC ──────────────────────────────────────── -->
   <section class="screen" id="screenInstall">
+    <div data-only="rpi">
+      <h1 data-i18n="setup.title"></h1>
+      <ol class="steps">
+        <li data-i18n="setupRpi.s1"></li>
+        <li data-i18n="setupRpi.s2"></li>
+        <li data-i18n="setup.s3"></li>
+      </ol>
+      <div class="card note">
+        <h3 data-i18n="setupRpi.wrongTitle"></h3>
+        <p data-i18n="setupRpi.wrong"></p>
+      </div>
+    </div>
     <div data-only="usb">
       <h1 data-i18n="setup.title"></h1>
       <ol class="steps">
@@ -192,6 +250,14 @@
       <div class="card note">
         <h3 data-i18n="finishUsb.nextTitle"></h3>
         <p data-i18n="finishUsb.next"></p>
+      </div>
+    </div>
+    <div data-only="rpi">
+      <h1 data-i18n="finishRpi.title"></h1>
+      <p class="lead" data-i18n="finishRpi.lead"></p>
+      <div class="card note">
+        <h3 data-i18n="finishUsb.nextTitle"></h3>
+        <p data-i18n="finishRpi.next"></p>
       </div>
     </div>
     <button class="linkish" id="anotherStick" data-i18n="finish.another"></button>
