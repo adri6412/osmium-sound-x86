@@ -483,7 +483,7 @@ GET/POST /pointer_status, /pointer_set
 GET/POST /display_mode        screen (gui) vs headless
 GET/POST /player_enabled      player on/off — independent of display_mode, makes a unit "server-only"
 GET/POST /ui_engine           which on-screen UI starts (qt | electron; `engines` lists what is installed) → hifi-display-mode.sh engine set
-GET/POST /ui_resolution       on-screen UI render resolution (auto / 720p / 1080p / native) → hifi-ui-resolution.sh
+GET/POST /ui_resolution       on-screen UI render resolution (auto / 720p / 1080p / native / forced 1024x600) → hifi-ui-resolution.sh; 1024x600 must be confirmed ({shown}, then {confirm}) or the previous choice comes back
 GET/POST /ui_refresh          panel refresh rate (native / low-power) → hifi-ui-refresh.sh
 GET/POST /vu_meter            analog VU meter on/off
 GET/POST /vu_style            which meter look is in use (built-in or downloaded) + the list
@@ -1398,7 +1398,9 @@ an installed system and of the live ISO carries `systemd.show_status=0
 rd.systemd.show_status=0`. There is no start clip in the interface any more:
 the screen opens straight on it. Before eglfs opens the device, `kmsmode.cpp` turns
 `/etc/hifi-player/ui-resolution` into a `QT_QPA_EGLFS_KMS_CONFIG`: always a
-real mode of the panel, never a scaling transform; `hifi-ui-resolution.sh`
+real mode of the panel, never a scaling transform (the one exception is
+`1024x600`, forced with its own timings on small panels whose EDID does not
+list it); `hifi-ui-resolution.sh`
 restarts the unit when the setting changes. `Main.qml` then fits the logical
 canvas into whatever mode was chosen; the canvas takes the panel's own shape
 between 3:2 and 16:9 (600 points tall on a wide panel, 1024 wide on a taller
